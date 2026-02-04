@@ -1,0 +1,15 @@
+services:
+  nats:
+    image: nats:latest
+    container_name: nats
+    ports:
+      - "4222:4222"  # NATS client protocol
+      - "8222:8222"  # HTTP monitoring endpoint
+    command:
+      - "--jetstream"
+      - "--store_dir=/data/jetstream"
+    volumes:
+      - nats_data:/data/jetstream
+
+volumes:
+  nats_data:
